@@ -57,6 +57,9 @@ div ul {
 	[lang="de"] div ul:first-of-type::before {
 		content: "populär"
 	}
+	[lang="fr"] div ul:first-of-type::before {
+		content: "populaire"
+	}
 	div ul h3 {
 		text-align: center;
 	}
