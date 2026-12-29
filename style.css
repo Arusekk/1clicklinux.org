@@ -213,8 +213,8 @@ header>div>div {
 header a[href="#buy"] {
 	border-radius: 1rem;
 	backdrop-filter: blur(2em);
-	background: rgba(51,51,51,.7);
-	color: ;
+	background: rgba(0,0,0,.5);
+	color: #ccf;
 	padding: 0.5em 1em 0.5em 2em;
 	position: sticky;
 	top: 1rem;
