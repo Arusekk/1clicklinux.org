@@ -200,24 +200,27 @@ article {
 	article a[href^="#20"] {
 		font-size: .7em;
 	}
-header {
+header>div {
+	height: 3rem;
 	display: flex;
-	flex-direction: column;
-	align-items: center;
+	flex-direction: row;
 }
-header>:first-child {
-	margin-top: 4rem;
+header>div>div {
+	display: flex;
+	margin-top: -50vh;
+	height: calc(50vh + 40rem);
 }
-header>a {
+header a[href="#buy"] {
 	border-radius: 1rem;
 	backdrop-filter: blur(2em);
-	background: rgba(127,127,127,.3);
+	background: rgba(51,51,51,.7);
+	color: ;
 	padding: 0.5em 1em 0.5em 2em;
 	position: sticky;
-	bottom: calc(100vh - 4rem);
+	top: 1rem;
 	border: 1px solid #777;
 }
-	header>a::before {
+	header a[href="#buy"]::before {
 		border-radius: 50%;
 		width: .4em;
 		height: .4em;
