@@ -219,6 +219,7 @@ header a[href="#buy"] {
 	position: sticky;
 	top: 1rem;
 	border: 1px solid #777;
+	z-index: 1;
 }
 	header a[href="#buy"]::before {
 		border-radius: 50%;
