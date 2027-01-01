@@ -334,8 +334,9 @@ img[src$="social.svg"] {
 	}
 }
 @media(max-width: 50rem) {
-	div {
+	div, .chain div {
 		flex-direction: column;
+		align-items: center;
 	}
 }
 @media(max-width: 80rem) {
