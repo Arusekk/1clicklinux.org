@@ -16,16 +16,19 @@ h1, h2, h3, em, strong, code {
 	color: var(--fg);
 	font-style: normal;
 }
-picture:first-of-type {
-	float: right;
-	margin: 0 2rem;
-}
 a {
 	color: #66a;
 }
 a:hover {
 	text-decoration: none;
 }
+
+/* logo */
+picture:first-of-type {
+	float: right;
+	margin: 0 2rem;
+}
+
 div {
 	display: flex;
 	gap: 1rem;
@@ -35,47 +38,93 @@ div {
 div div {
 	display: block;
 }
-div ul {
+div ul, figure ol>li {
 	border: 1px solid #777;
 	border-radius: 1rem;
 	padding: 1rem 3rem;
 	overflow: hidden;
+	transition: 0.2s;
+	box-shadow: .1em .1em .5em #777;
 }
-	div ul:first-of-type::before {
+	div ul:hover, figure ol>li:hover, header a[href="#buy"]:hover {
+		transform: scale(1.03);
+	}
+
+/* chain */
+	.chain div {
+		display: flex;
+		align-items: start;
+	}
+	.chain figure ol {
+		display: grid;
+		grid-template-columns: auto;
+		max-height: 25em;
+		padding: 1em;
+		overflow-y: auto;
+		gap: 1em;
+		border-radius: .1em;
+		border: 1px solid #777;
+		box-shadow: .1em .1em .5em #777;
+		list-style-position: inside;
+	}
+	.chain figure ol>li {
+		padding: 1em 2em;
+	}
+	.chain figure:first-of-type {
+		opacity: 0.5;
+		transition: .1s linear;
+	}
+	.chain figure:first-of-type:hover {
+		opacity: 0.7;
+	}
+	.chain figure:last-of-type ol, .chain figure:last-of-type ol {
+		border: 1px solid #66a;
+		box-shadow: .1em .1em .5em #66a;
+		opacity: 1;
+	}
+	.chain ul {
+		margin: 0;
+		width: 100%;
+		list-style-position: outside;
+	}
+
+/* offer */
+	.offer ul:first-of-type::before {
 		content: "popular";
 		background: #66a;
 		color: #ddd;
 		display: block;
 		transform: translateX(145%) rotate(45deg);
+		right: 0;
 		width: 50%;
 		padding: 0.3em;
 		text-align: center;
 	}
-	[lang="pl"] div ul:first-of-type::before {
+	[lang="pl"] .offer ul:first-of-type::before {
 		content: "popularne"
 	}
-	[lang="de"] div ul:first-of-type::before {
+	[lang="de"] .offer ul:first-of-type::before {
 		content: "populär"
 	}
-	[lang="fr"] div ul:first-of-type::before {
+	[lang="fr"] .offer ul:first-of-type::before {
 		content: "populaire"
 	}
-	div ul h3 {
+	div h3 {
 		text-align: center;
 	}
+
+
 div p {
 	margin: 1em;
 }
 li {
 	max-width: 50rem;
-	margin-left: -1rem;
-	margin-right: 1rem;
 	text-align: justify;
 }
-li::marker {
-	color: #c90;
+ul li::marker {
+/* 	color: #c90; */
 }
-li.neg::marker {
+ul li.neg::marker {
 	color: #930;
 }
 
@@ -119,6 +168,7 @@ section.vid {
 		height: 315px;
 		display: grid;
 		place-items: center;
+		cursor: pointer;
 	}
 	section.vid summary::before, section.vid summary * {
 			grid-area: 1/1;
@@ -136,6 +186,10 @@ section.vid {
 			z-index: 20;
 			display: block;
 			backdrop-filter: blur(3px);
+			transition: .1s linear;
+		}
+	section.vid summary:hover::before {
+			background: rgba(127,127,127,.5);
 		}
 section>p {
 	font-size: 1.2em;
@@ -150,6 +204,8 @@ strong, em {
 div p {
 	text-align: center;
 }
+
+/* forms */
 form {
 	display: flex;
 	flex-direction: column;
@@ -167,6 +223,7 @@ button:first-of-type, input[type="submit"], a[href^="https://buy."] {
 	background: var(--fg);
 	color: var(--bg);
 	padding: 1em;
+	cursor: pointer;
 }
 input[id^="star"] {
 	color: gold;
@@ -183,6 +240,8 @@ input[id^="star"] {
 	input[id^="start"]:checked + * ~ * {
 		color: #777;
 	}
+
+/* news */
 article {
 	border: 1px solid #777;
 	border-radius: 1rem;
@@ -200,8 +259,10 @@ article {
 	article a[href^="#20"] {
 		font-size: .7em;
 	}
+
+/* header/footer */
 header>div {
-	height: 3rem;
+	height: 4rem;
 	display: flex;
 	flex-direction: row;
 }
@@ -220,6 +281,8 @@ header a[href="#buy"] {
 	top: 1rem;
 	border: 1px solid #777;
 	z-index: 1;
+	box-shadow: .1em .1em .5em #777;
+	transition: .1s;
 }
 	header a[href="#buy"]::before {
 		border-radius: 50%;
@@ -255,6 +318,7 @@ img[src$="social.svg"] {
 	img[alt^="Reddit"] {
 		object-position: 0 100%;
 	}
+
 @media(prefers-color-scheme: dark) {
 	:root {
 		--bg: #111;
@@ -275,6 +339,9 @@ img[src$="social.svg"] {
 	}
 }
 @media(max-width: 80rem) {
+	figure {
+		margin: 0;
+	}
 	section.vid {
 		flex-direction: column;
 	}
